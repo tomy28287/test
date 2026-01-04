@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programming Techniques — 70 MCQ Test</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #111827;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #22c55e;
+            --wrong: #ef4444;
+            --border: #1f2937;
+            --primary: #3b82f6;
+            --chip: #374151;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+            color: var(--text);
+        }
+
+        header {
+            padding: 28px 20px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(6px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.6rem;
+            letter-spacing: 0.3px;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 24px auto;
+            padding: 0 16px 80px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 16px 0 24px;
+        }
+
+        .chip {
+            background: var(--chip);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .question {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .question h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0b1220;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .option:hover {
+            border-color: #334155;
+            background: #0d1423;
+        }
+
+        .option input {
+            margin-top: 2px;
+            accent-color: var(--primary);
+        }
+
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        .feedback.correct {
+            color: var(--accent);
+        }
+
+        .feedback.wrong {
+            color: var(--wrong);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 24, 39, 0.85);
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(6px);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .score {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.05s ease, opacity 0.15s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.95;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.green {
+            background: var(--accent);
+        }
+
+        .dot.red {
+            background: var(--wrong);
+        }
+
+        .title {
+            font-size: 1.1rem;
+            margin: 0 0 8px 0;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Programming Techniques — 70 MCQ Test</h1>
+        <p>Select an answer for each question. Correct → +1. Wrong → shows the correct answer. Your total updates live.
+        </p>
+    </header>
+
+    <div class="container">
+        <div class="meta">
+            <span class="chip">Total questions: 70</span>
+            <span class="chip">Time: Flexible</span>
+            <span class="chip">Topics: Languages, Translators, SDLC, Models, Techniques</span>
+        </div>
+
+        <div id="quiz"></div>
+
+        <div class="panel">
+            <h4 class="title">How scoring works</h4>
+            <div class="legend">
+                <span><span class="dot green"></span>Correct: +1 point</span>
+                <span><span class="dot red"></span>Wrong: shows the correct answer</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="score" id="score">Score: 0 / 70</div>
+        <button class="btn" id="retry">Retry</button>
+    </div>
+
+    <script>
+        /**
+         * 70 MCQs derived from the attached “Programming Techniques” document.
+         * Each item: { id, q, options: [..], answer: index, topic }
+         */
+        const QUESTIONS = [
+            // Unit I: Program & Software basics
+            {
+                q: "Are you ready to the final😂:", options: [
+                    "Yes",
+                    "No",
+                    "Yes but sometimes No!",
+                    "No Comment"
+                ], answer: 1, topic: "Intro"
+            },
+            {
+                q: "A program is best described as:", options: [
+                    "A physical device that stores data",
+                    "A set of instructions for a computer to perform tasks",
+                    "A graphical user interface",
+                    "A network protocol"
+                ], answer: 1, topic: "Intro"
+            },
+            {
+                q: "Software is:", options: [
+                    "Only the operating system",
+                    "A collection of programs that run on hardware",
+                    "A single executable file",
+                    "A hardware component"
+                ], answer: 1, topic: "Intro"
+            },
+            {
+                q: "Program output can be stored in:", options: [
+                    "Secondary memory or sent to output devices",
+                    "Only primary memory",
+                    "Only printers",
+                    "Only monitors"
+                ], answer: 0, topic: "Intro"
+            },
+            {
+                q: "Integrity in a program means:", options: [
+                    "Readable code comments",
+                    "Accurate calculations and functionally correct results",
+                    "Short code length",
+                    "Fast execution only"
+                ], answer: 1, topic: "Quality"
+            },
+            {
+                q: "Clarity in software is supported by:", options: [
+                    "Only external documentation",
+                    "Only online documentation",
+                    "Online or external documentation describing code function",
+                    "No documentation needed"
+                ], answer: 2, topic: "Quality"
+            },
+            {
+                q: "Simplicity in programming helps:", options: [
+                    "Reduce integrity",
+                    "Enhance integrity and clarity",
+                    "Increase memory usage",
+                    "Make debugging harder"
+                ], answer: 1, topic: "Quality"
+            },
+            {
+                q: "Efficiency balances:", options: [
+                    "Time and space (speed and memory)",
+                    "Only speed",
+                    "Only memory",
+                    "Neither speed nor memory"
+                ], answer: 0, topic: "Quality"
+            },
+            {
+                q: "Modularity means:", options: [
+                    "Writing one large monolithic function",
+                    "Separating a program into logical, self-contained modules",
+                    "Avoiding functions",
+                    "Using only global variables"
+                ], answer: 1, topic: "Quality"
+            },
+            {
+                q: "Robustness refers to:", options: [
+                    "A program that never fails under any circumstance",
+                    "Fault tolerance to handle unavoidable conditions without crashing",
+                    "Only fast execution",
+                    "Only minimal memory usage"
+                ], answer: 1, topic: "Quality"
+            },
+            {
+                q: "Security in software aims to:", options: [
+                    "Allow tampering for flexibility",
+                    "Avoid loopholes and prevent unwanted access",
+                    "Disable authentication",
+                    "Ignore data protection"
+                ], answer: 1, topic: "Quality"
+            },
+
+            // Program vs Software
+            {
+                q: "Difference: Program vs Software—software includes:", options: [
+                    "Only code",
+                    "Code, documentation, and manuals",
+                    "Only manuals",
+                    "Only documentation"
+                ], answer: 1, topic: "Program vs Software"
+            },
+            {
+                q: "Programs are typically:", options: [
+                    "A set of files only",
+                    "A single file or set of instructions",
+                    "Hardware components",
+                    "Network devices"
+                ], answer: 1, topic: "Program vs Software"
+            },
+
+            // Syntax & Semantics
+            {
+                q: "Syntax errors are detected by:", options: [
+                    "Compiler or interpreter during parsing",
+                    "Only the operating system",
+                    "Only the linker",
+                    "Only the loader"
+                ], answer: 0, topic: "Syntax"
+            },
+            {
+                q: "Semantics checks:", options: [
+                    "Whether the code compiles",
+                    "Meaning and logic of instructions",
+                    "Only variable names",
+                    "Only memory addresses"
+                ], answer: 1, topic: "Semantics"
+            },
+
+            // Natural vs Computer language
+            {
+                q: "Natural languages are:", options: [
+                    "Formal and unambiguous",
+                    "Ambiguous and human-oriented",
+                    "Only written",
+                    "Only signed"
+                ], answer: 1, topic: "Natural vs Computer"
+            },
+            {
+                q: "Programming languages are:", options: [
+                    "Ambiguous by design",
+                    "Formal and unambiguous",
+                    "Only spoken",
+                    "Only graphical"
+                ], answer: 1, topic: "Natural vs Computer"
+            },
+
+            // Low-level languages
+            {
+                q: "Machine language uses:", options: [
+                    "Mnemonics like ADD, SUB",
+                    "Binary digits 0 and 1",
+                    "English sentences",
+                    "SQL statements"
+                ], answer: 1, topic: "Low-level"
+            },
+            {
+                q: "Assembly language uses:", options: [
+                    "Binary only",
+                    "Alphanumeric mnemonics (e.g., ADD, JMP)",
+                    "Natural language sentences",
+                    "HTML tags"
+                ], answer: 1, topic: "Low-level"
+            },
+            {
+                q: "Assembler translates:", options: [
+                    "HLL to machine code",
+                    "Assembly to machine code",
+                    "Machine code to HLL",
+                    "HTML to CSS"
+                ], answer: 1, topic: "Translators"
+            },
+            {
+                q: "One-pass assembler:", options: [
+                    "Reads source twice",
+                    "Assigns addresses and translates in one pass",
+                    "Only links libraries",
+                    "Only loads executables"
+                ], answer: 1, topic: "Translators"
+            },
+            {
+                q: "Two-pass assembler:", options: [
+                    "Assigns addresses in first pass, translates in second",
+                    "Translates in one pass",
+                    "Only checks syntax",
+                    "Only optimizes code"
+                ], answer: 0, topic: "Translators"
+            },
+
+            // Compiler vs Interpreter
+            {
+                q: "Compiler converts:", options: [
+                    "Line by line at runtime",
+                    "Entire HLL program to machine code at once",
+                    "Only comments",
+                    "Only variables"
+                ], answer: 1, topic: "Compiler"
+            },
+            {
+                q: "Interpreter converts:", options: [
+                    "Entire program at once",
+                    "Line by line and executes immediately",
+                    "Only object code",
+                    "Only libraries"
+                ], answer: 1, topic: "Interpreter"
+            },
+            {
+                q: "Which is typically faster at translation?", options: [
+                    "Interpreter",
+                    "Compiler",
+                    "Loader",
+                    "Linker"
+                ], answer: 1, topic: "Compiler vs Interpreter"
+            },
+            {
+                q: "Interpreter error reporting:", options: [
+                    "After full program",
+                    "After each line translated",
+                    "Never reports errors",
+                    "Only runtime errors"
+                ], answer: 1, topic: "Compiler vs Interpreter"
+            },
+            {
+                q: "Compiler output:", options: [
+                    "Intermediate code only",
+                    "Machine/object code saved for future",
+                    "No saved code",
+                    "Only source code"
+                ], answer: 1, topic: "Compiler vs Interpreter"
+            },
+
+            // Linker & Loader
+            {
+                q: "Linker’s role:", options: [
+                    "Translate HLL to machine code",
+                    "Combine object files and resolve library references",
+                    "Execute the program",
+                    "Detect runtime errors"
+                ], answer: 1, topic: "Linker"
+            },
+            {
+                q: "Static linking binds:", options: [
+                    "At runtime to .so",
+                    "At link time to .a archives",
+                    "Only during loading",
+                    "Only during interpretation"
+                ], answer: 1, topic: "Linker"
+            },
+            {
+                q: "Dynamic linking binds:", options: [
+                    "At link time to .a",
+                    "At runtime to .so shared objects",
+                    "Only at compile time",
+                    "Only at design time"
+                ], answer: 1, topic: "Linker"
+            },
+            {
+                q: "Loader’s function:", options: [
+                    "Combine object files",
+                    "Load executable into memory and start it",
+                    "Translate source code",
+                    "Design the UI"
+                ], answer: 1, topic: "Loader"
+            },
+
+            // Generations of languages
+            {
+                q: "1GL refers to:", options: [
+                    "Assembly language",
+                    "Machine language (binary)",
+                    "High-level language",
+                    "Object-oriented language"
+                ], answer: 1, topic: "Generations"
+            },
+            {
+                q: "2GL refers to:", options: [
+                    "Machine language",
+                    "Assembly language",
+                    "Object-oriented language",
+                    "Functional language"
+                ], answer: 1, topic: "Generations"
+            },
+            {
+                q: "3GL examples include:", options: [
+                    "FORTRAN, COBOL, C",
+                    "HTML, CSS",
+                    "SQL only",
+                    "Binary opcodes"
+                ], answer: 0, topic: "Generations"
+            },
+            {
+                q: "4GL often includes:", options: [
+                    "Object orientation, DB/report tools, GUI/web support",
+                    "Only machine code",
+                    "Only assembly mnemonics",
+                    "Only OS kernels"
+                ], answer: 0, topic: "Generations"
+            },
+            {
+                q: "5GL focuses on:", options: [
+                    "Procedural algorithms only",
+                    "Constraint-based problem solving (AI)",
+                    "Only UI design",
+                    "Only networking"
+                ], answer: 1, topic: "Generations"
+            },
+
+            // Platform independence & portability
+            {
+                q: "Platform independence means:", options: [
+                    "Software runs only on one OS",
+                    "Software can operate across different platforms",
+                    "Hardware-only solution",
+                    "No libraries used"
+                ], answer: 1, topic: "Platform"
+            },
+            {
+                q: "Portability implies:", options: [
+                    "High resource requirements",
+                    "Program can be carried/executed across platforms with minimal changes",
+                    "Only runs on Windows",
+                    "Requires custom hardware"
+                ], answer: 1, topic: "Platform"
+            },
+
+            // Named languages
+            {
+                q: "FORTRAN is primarily for:", options: [
+                    "Scientific and engineering computations",
+                    "Web design",
+                    "Operating system kernels only",
+                    "Mobile UI"
+                ], answer: 0, topic: "Languages"
+            },
+            {
+                q: "LISP is known for:", options: [
+                    "List processing and AI",
+                    "Database transactions",
+                    "Network routing",
+                    "GPU shaders"
+                ], answer: 0, topic: "Languages"
+            },
+            {
+                q: "C language is:", options: [
+                    "Object-oriented only",
+                    "Procedural, portable, used for UNIX",
+                    "Functional only",
+                    "Markup language"
+                ], answer: 1, topic: "Languages"
+            },
+            {
+                q: "C++ adds:", options: [
+                    "No new features",
+                    "Object-oriented features to C",
+                    "Only scripting",
+                    "Only GUI"
+                ], answer: 1, topic: "Languages"
+            },
+            {
+                q: "Java is:", options: [
+                    "Platform independent, object-oriented",
+                    "Assembly only",
+                    "Binary-only",
+                    "Hardware-specific"
+                ], answer: 0, topic: "Languages"
+            },
+            {
+                q: "Python emphasizes:", options: [
+                    "Whitespace, readability, multiple paradigms",
+                    "Only low-level memory",
+                    "Only compiled binaries",
+                    "Only GUI"
+                ], answer: 0, topic: "Languages"
+            },
+            {
+                q: ".NET is:", options: [
+                    "A hardware platform",
+                    "Microsoft’s common platform (VB.NET, C#.NET, ASP.NET)",
+                    "Only a database",
+                    "Only a scripting language"
+                ], answer: 1, topic: "Languages"
+            },
+            {
+                q: "PHP is:", options: [
+                    "Client-side only",
+                    "Server-side scripting, often with MySQL, multi-platform",
+                    "Binary-only",
+                    "Assembly"
+                ], answer: 1, topic: "Languages"
+            },
+
+            // SDLC & Program development
+            {
+                q: "SDLC aims to:", options: [
+                    "Produce high-quality software meeting expectations within time/cost",
+                    "Avoid documentation",
+                    "Skip testing",
+                    "Focus only on UI"
+                ], answer: 0, topic: "SDLC"
+            },
+            {
+                q: "Key SDLC phases include:", options: [
+                    "Problem identification, analysis, design, coding, testing, delivery, maintenance, documentation",
+                    "Only coding",
+                    "Only testing",
+                    "Only design"
+                ], answer: 0, topic: "SDLC"
+            },
+            {
+                q: "Alpha testing is:", options: [
+                    "Unstructured external testing",
+                    "In-house final QA to ensure readiness",
+                    "Only performance testing",
+                    "Only security testing"
+                ], answer: 1, topic: "Testing"
+            },
+            {
+                q: "Beta testing is:", options: [
+                    "Internal only",
+                    "Release to small group of real users for feedback",
+                    "Unit testing",
+                    "Compiler testing"
+                ], answer: 1, topic: "Testing"
+            },
+            {
+                q: "Testing vs Debugging—testing:", options: [
+                    "Eliminates errors",
+                    "Validates correctness against specs",
+                    "Is reactive only",
+                    "Requires no plan"
+                ], answer: 1, topic: "Testing"
+            },
+            {
+                q: "Debugging:", options: [
+                    "Validates specs",
+                    "Eliminates known errors",
+                    "Is planned early",
+                    "Is documentation only"
+                ], answer: 1, topic: "Testing"
+            },
+
+            // Tools: Algorithm, Flowchart, Pseudocode, Decision table/tree
+            {
+                q: "An algorithm is:", options: [
+                    "Infinite steps",
+                    "Finite steps to solve a problem",
+                    "Only code comments",
+                    "Only diagrams"
+                ], answer: 1, topic: "Tools"
+            },
+            {
+                q: "Flowchart represents:", options: [
+                    "Hardware layout",
+                    "Algorithm/process with boxes and arrows",
+                    "Only database schema",
+                    "Only UI mockups"
+                ], answer: 1, topic: "Tools"
+            },
+            {
+                q: "Pseudocode is:", options: [
+                    "Strictly compilable code",
+                    "Informal, human-readable description of logic",
+                    "Binary code",
+                    "Assembly code"
+                ], answer: 1, topic: "Tools"
+            },
+            {
+                q: "Decision tables:", options: [
+                    "Model conditions and actions in tabular rules",
+                    "Only show loops",
+                    "Only show UI",
+                    "Only show memory maps"
+                ], answer: 0, topic: "Tools"
+            },
+            {
+                q: "Decision trees:", options: [
+                    "Tree-like model of decisions and outcomes",
+                    "Only linear lists",
+                    "Only arrays",
+                    "Only graphs of networks"
+                ], answer: 0, topic: "Tools"
+            },
+
+            // Programming techniques
+            {
+                q: "Modular programming groups:", options: [
+                    "Unrelated functions together",
+                    "Similar functions into separate modules",
+                    "All code in one file",
+                    "Only global variables"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "Top-down approach:", options: [
+                    "Build from small modules upward",
+                    "Decompose from high-level system to subsystems",
+                    "Skip design",
+                    "Only code first"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "Bottom-up approach:", options: [
+                    "Start from high-level abstraction",
+                    "Piece together small subsystems into larger ones",
+                    "Skip testing",
+                    "Only documentation"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "Structured programming uses:", options: [
+                    "Goto everywhere",
+                    "Sequence, selection, and looping structures",
+                    "Only recursion",
+                    "Only events"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "OOP emphasizes:", options: [
+                    "Global variables",
+                    "Objects, classes, encapsulation, inheritance, polymorphism",
+                    "Only functions",
+                    "Only arrays"
+                ], answer: 1, topic: "Techniques"
+            },
+
+            // Models: Waterfall, Spiral, Prototype, Iterative
+            {
+                q: "Waterfall model is:", options: [
+                    "Cyclic and iterative",
+                    "Linear, sequential phases",
+                    "Only prototyping",
+                    "Only agile"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Spiral model focuses on:", options: [
+                    "No risk analysis",
+                    "Risk-driven cycles with customer feedback",
+                    "Only documentation",
+                    "Only coding"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Prototype model shows:", options: [
+                    "Final product only",
+                    "Early working sample to gather feedback",
+                    "Only documentation",
+                    "Only tests"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Iterative model builds:", options: [
+                    "In one pass only",
+                    "In repeated cycles (iterations) refining each step",
+                    "Only UI",
+                    "Only database"
+                ], answer: 1, topic: "Models"
+            },
+
+            // More specifics & edge clarifications
+            {
+                q: "Assembler type that runs on one computer and produces code for another:", options: [
+                    "Resident assembler",
+                    "Cross-assembler",
+                    "Interpreter",
+                    "Loader"
+                ], answer: 1, topic: "Translators"
+            },
+            {
+                q: "Compiler that produces machine code for another computer:", options: [
+                    "Self-compiler",
+                    "Cross-compiler",
+                    "Interpreter",
+                    "Linker"
+                ], answer: 1, topic: "Translators"
+            },
+            {
+                q: "Absolute loader places code:", options: [
+                    "At arbitrary locations",
+                    "At specified memory locations without relocation info",
+                    "Only in cache",
+                    "Only in registers"
+                ], answer: 1, topic: "Loader"
+            },
+            {
+                q: "Static vs dynamic linking—dynamic uses:", options: [
+                    ".a archives at link time",
+                    ".so shared objects at runtime",
+                    "Only headers",
+                    "Only source files"
+                ], answer: 1, topic: "Linker"
+            },
+            {
+                q: "Alpha testing goal:", options: [
+                    "Performance at scale",
+                    "Bug-free readiness before external release",
+                    "Only UI polish",
+                    "Only security"
+                ], answer: 1, topic: "Testing"
+            },
+            {
+                q: "Beta testing focus:", options: [
+                    "Internal QA only",
+                    "Real user feedback, performance and scalability",
+                    "Only unit tests",
+                    "Only code style"
+                ], answer: 1, topic: "Testing"
+            },
+            {
+                q: "Structured programming advantage:", options: [
+                    "Increases complexity",
+                    "Reduces complexity via modularity and clear control flow",
+                    "Eliminates testing",
+                    "Requires global state"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "OOP disadvantage:", options: [
+                    "Cannot model any program",
+                    "Not all problems fit OOP abstractions cleanly",
+                    "Always faster",
+                    "Always simpler"
+                ], answer: 1, topic: "Techniques"
+            },
+            {
+                q: "Waterfall disadvantage:", options: [
+                    "Easy to change late requirements",
+                    "No working software until late; hard to change after testing stage",
+                    "Always iterative",
+                    "Risk-free"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Spiral disadvantage:", options: [
+                    "No risk analysis needed",
+                    "Costly; requires risk expertise; not ideal for small projects",
+                    "Always linear",
+                    "No customer input"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Prototype risk:", options: [
+                    "Users never see early system",
+                    "Users may confuse prototype with final; scope creep possible",
+                    "No feedback",
+                    "No iteration"
+                ], answer: 1, topic: "Models"
+            },
+            {
+                q: "Iterative development benefit:", options: [
+                    "No refinement",
+                    "Continuous improvement with each iteration",
+                    "Single delivery only",
+                    "No testing"
+                ], answer: 1, topic: "Models"
+            }
+        ];
+
+        // Render quiz
+        const quizEl = document.getElementById('quiz');
+        let score = 0;
+        let answered = new Set();
+
+        function renderQuiz() {
+            quizEl.innerHTML = '';
+            QUESTIONS.forEach((item, idx) => {
+                const panel = document.createElement('div');
+                panel.className = 'panel';
+                panel.dataset.qid = idx;
+
+                const qWrap = document.createElement('div');
+                qWrap.className = 'question';
+
+                const title = document.createElement('h3');
+                title.textContent = `Q${idx + 1}. ${item.q}`;
+                qWrap.appendChild(title);
+
+                const opts = document.createElement('div');
+                opts.className = 'options';
+
+                item.options.forEach((opt, i) => {
+                    const label = document.createElement('label');
+                    label.className = 'option';
+
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q_${idx}`;
+                    input.value = i;
+
+                    input.addEventListener('change', () => handleAnswer(idx, i, panel));
+
+                    const span = document.createElement('span');
+                    span.textContent = opt;
+
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    opts.appendChild(label);
+                });
+
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.id = `fb_${idx}`;
+
+                qWrap.appendChild(opts);
+                qWrap.appendChild(feedback);
+                panel.appendChild(qWrap);
+                quizEl.appendChild(panel);
+            });
+        }
+
+        function handleAnswer(qIndex, chosenIndex, panel) {
+            if (answered.has(qIndex)) return; // lock after first choice
+            answered.add(qIndex);
+
+            const correctIndex = QUESTIONS[qIndex].answer;
+            const fb = panel.querySelector(`#fb_${qIndex}`);
+
+            if (chosenIndex === correctIndex) {
+                score += 1;
+                fb.textContent = 'Correct ✓ (+1)';
+                fb.classList.remove('wrong');
+                fb.classList.add('correct');
+            } else {
+                const correctText = QUESTIONS[qIndex].options[correctIndex];
+                fb.textContent = `Wrong ✗ — Correct: ${correctText}`;
+                fb.classList.remove('correct');
+                fb.classList.add('wrong');
+            }
+            updateScore();
+            // Disable remaining radios
+            const radios = panel.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => r.disabled = true);
+        }
+
+        function updateScore() {
+            const scoreEl = document.getElementById('score');
+            scoreEl.textContent = `Score: ${score} / ${QUESTIONS.length}`;
+            // When all answered, ask retry
+            if (answered.size === QUESTIONS.length) {
+                const doneMsg = document.createElement('span');
+                doneMsg.style.marginLeft = '8px';
+                doneMsg.style.color = '#cbd5e1';
+                doneMsg.textContent = ' — Finished. Do you want to retry?';
+                // Avoid duplicate message
+                const footer = document.querySelector('.footer');
+                const existing = footer.querySelector('.finished-msg');
+                if (!existing) {
+                    doneMsg.classList.add('finished-msg');
+                    footer.appendChild(doneMsg);
+                }
+            }
+        }
+
+        function retry() {
+            score = 0;
+            answered.clear();
+            renderQuiz();
+            updateScore();
+            const footer = document.querySelector('.footer');
+            const msg = footer.querySelector('.finished-msg');
+            if (msg) msg.remove();
+        }
+
+        document.getElementById('retry').addEventListener('click', retry);
+
+        // Initialize
+        renderQuiz();
+        updateScore();
+    </script>
+</body>
+
+</html>
